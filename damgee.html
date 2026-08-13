@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .title-area {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .title-icon {
+            width: 35px;
+            height: 35px;
+            background: #3976d8;
+            color: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        h1 {
+            font-size: 25px;
+            color: #222;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .instructions {
+            background: #eef5ff;
+            border: 1px solid #d7e5f8;
+            padding: 12px 18px;
+            width: 275px;
+            border-radius: 5px;
+            color: #555;
+            font-size: 12px;
+        }
+
+        .instructions strong {
+            display: block;
+            color: #3976d8;
+            margin-bottom: 7px;
+        }
+
+        /* Section */
+        .section {
+            background: white;
+            border: 1px solid #e1e5ea;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .section-title {
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 13px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .section-title.blue {
+            background: #f0f6ff;
+            color: #2e69bb;
+        }
+
+        .section-title.green {
+            background: #f2faef;
+            color: #3c8742;
+        }
+
+        .section-title.yellow {
+            background: #fff9e8;
+            color: #987520;
+        }
+
+        .section-title.purple {
+            background: #f5f1fc;
+            color: #5c4392;
+        }
+
+        .section-title.light-blue {
+            background: #edf6ff;
+            color: #356aa4;
+        }
+
+        .section-content {
+            padding: 13px;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 11px;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 5px;
+        }
+
+        .required {
+            color: #e53935;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #d6dbe1;
+            border-radius: 4px;
+            padding: 9px 10px;
+            font-size: 12px;
+            outline: none;
+            background: #fff;
+            color: #555;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #4385dc;
+            box-shadow: 0 0 0 2px rgba(67,133,220,0.1);
+        }
+
+        textarea {
+            min-height: 75px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            padding: 7px;
+        }
+
+        .hint {
+            font-size: 10px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        /* Input with icon */
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon span {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+            font-size: 13px;
+        }
+
+        .input-icon input {
+            padding-left: 31px;
+        }
+
+        /* Radio and Checkbox */
+        .options {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 17px;
+            min-height: 34px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: normal;
+            color: #444;
+        }
+
+        .option input {
+            width: auto;
+            margin: 0;
+        }
+
+        /* Responsibilities editor */
+        .editor {
+            border: 1px solid #d6dbe1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .toolbar {
+            background: #f5f6f8;
+            border-bottom: 1px solid #ddd;
+            padding: 6px;
+            display: flex;
+            gap: 13px;
+        }
+
+        .toolbar button {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .editor textarea {
+            border: none;
+            border-radius: 0;
+            min-height: 70px;
+        }
+
+        .counter {
+            text-align: right;
+            padding: 0 8px 5px;
+            font-size: 9px;
+            color: #777;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .btn {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.88;
+            transform: translateY(-1px);
+        }
+
+        .btn-submit {
+            background: #286bd4;
+        }
+
+        .btn-reset {
+            background: #66727e;
+        }
+
+        .btn-save {
+            background: #34a853;
+        }
+
+        .terms {
+            margin-top: 12px;
+            font-size: 11px;
+            color: #555;
+        }
+
+        .terms a {
+            color: #2768c4;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            body {
+                padding: 12px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .instructions {
+                width: 100%;
+            }
+
+            .grid,
+            .grid-2,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <div class="title-area">
+            <div class="title-icon">▤</div>
+
+            <div>
+                <h1>Registration Form</h1>
+                <p class="subtitle">
+                    Please fill in all required information accurately.
+                </p>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <strong>ⓘ Instructions</strong>
+            Fields marked with <b>*</b> are required.
+        </div>
+
+    </div>
+
+
+    <!-- 1. DEMOGRAPHIC INFORMATION -->
+    <div class="section">
+
+        <div class="section-title blue">
+            👤 &nbsp;1. Demographic Information
+        </div>
+
+        <div class="section-content">
+
+            <div class="grid">
+
+                <div class="field">
+                    <label>Full Name <span class="required">*</span></label>
+                    <div class="input-icon">
+                        <span>♟</span>
+                        <input type="text" name="fullName"
+                               placeholder="Enter your full name" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Date of Birth <span class="required">*</span></label>
+                    <input type="date" name="dob" required>
+                </div>
+
+                <div class="field">
+                    <label>Gender <span class="required">*</span></label>
+
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="gender" value="Male">
+                            Male
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="gender" value="Female">
+                            Female
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="gender" value="Non-binary">
+                            Non-binary
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="gender" value="Prefer not to say">
+                            Prefer not to say
+                        </label>
+                    </div>
+                </div>
+
+
+                <div class="field">
+                    <label>Email Address <span class="required">*</span></label>
+
+                    <div class="input-icon">
+                        <span>✉</span>
+                        <input type="email"
+                               name="email"
+                               placeholder="example@email.com"
+                               required>
+                    </div>
+                </div>
+
+
+                <div class="field">
+                    <label>Phone Number <span class="required">*</span></label>
+
+                    <div class="input-icon">
+                        <span>☎</span>
+                        <input type="tel"
+                               name="phone"
+                               placeholder="+250 788 123 456"
+                               required>
+                    </div>
+                </div>
+
+
+                <div class="field">
+                    <label>Residential Address <span class="required">*</span></label>
+
+                    <div class="input-icon">
+                        <span>⌂</span>
+                        <input type="text"
+                               name="address"
+                               placeholder="Enter your residential address"
+                               required>
+                    </div>
+                </div>
+
+
+                <div class="field">
+                    <label>Nationality</label>
+
+                    <select name="nationality">
+                        <option value="">-- Select nationality --</option>
+                        <option>Rwandan</option>
+                        <option>Ugandan</option>
+                        <option>Kenyan</option>
+                        <option>Tanzanian</option>
+                        <option>Burundian</option>
+                        <option>Congolese</option>
+                        <option>Nigerian</option>
+                        <option>Ghanaian</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+
+                <div class="field">
+                    <label>City</label>
+                    <input type="text"
+                           name="city"
+                           placeholder="Enter your city">
+                </div>
+
+
+                <div class="field">
+                    <label>Postal Code</label>
+                    <input type="text"
+                           name="postalCode"
+                           placeholder="Enter postal code">
+                </div>
+
+
+                <div class="field">
+                    <label>Upload Passport Photo</label>
+
+                    <input type="file"
+                           name="passportPhoto"
+                           accept=".jpg,.jpeg,.png,.gif">
+
+                    <span class="hint">JPG, PNG or GIF (Max 2MB)</span>
+                </div>
+
+
+                <div class="field full">
+
+                    <label>Preferred Contact Method <span class="required">*</span></label>
+
+                    <div class="options">
+
+                        <label class="option">
+                            <input type="checkbox" name="contact" value="Email">
+                            Email
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" name="contact" value="Phone">
+                            Phone
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" name="contact" value="SMS">
+                            SMS
+                        </label>
+
+                        <label class="option">
+                            <input type="checkbox" name="contact" value="WhatsApp">
+                            WhatsApp
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label>Preferred Language</label>
+
+                    <select name="language">
+                        <option value="">-- Select Language --</option>
+                        <option>English</option>
+                        <option>Kinyarwanda</option>
+                        <option>French</option>
+                        <option>Swahili</option>
+                        <option>Lingala</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- 2. MARITAL STATUS -->
+    <div class="section">
+
+        <div class="section-title green">
+            💚 &nbsp;2. Marital Status
+        </div>
+
+        <div class="section-content">
+
+            <div class="grid-2">
+
+                <div class="field">
+
+                    <label>
+                        Current Marital Status
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="options">
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="maritalStatus"
+                                   value="Single">
+                            Single
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="maritalStatus"
+                                   value="Married">
+                            Married
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="maritalStatus"
+                                   value="Divorced">
+                            Divorced
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="maritalStatus"
+                                   value="Widowed">
+                            Widowed
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="maritalStatus"
+                                   value="Separated">
+                            Separated
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Date of Marriage / Separation
+                        (if applicable)
+                    </label>
+
+                    <input type="date"
+                           name="marriageDate">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Spouse Full Name (if applicable)
+                    </label>
+
+                    <div class="input-icon">
+                        <span>♟</span>
+                        <input type="text"
+                               name="spouse"
+                               placeholder="Enter spouse full name">
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Number of Dependents</label>
+
+                    <select name="dependents">
+
+                        <option value="">
+                            -- Select number --
+                        </option>
+
+                        <option>0</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5+</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- 3. EDUCATIONAL BACKGROUND -->
+    <div class="section">
+
+        <div class="section-title yellow">
+            🎓 &nbsp;3. Educational Background
+        </div>
+
+        <div class="section-content">
+
+            <div class="grid-2">
+
+                <div class="field">
+
+                    <label>
+                        Highest Level of Education Attained
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="options">
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="education"
+                                   value="High School">
+                            High School Diploma / GED
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="education"
+                                   value="Associate">
+                            Associate's Degree
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="education"
+                                   value="Bachelor">
+                            Bachelor's Degree
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="education"
+                                   value="Master">
+                            Master's Degree
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="education"
+                                   value="Doctorate">
+                            Doctorate (Ph.D., MD, etc.)
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Institution Name
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="input-icon">
+
+                        <span>♜</span>
+
+                        <input type="text"
+                               name="institution"
+                               placeholder="Enter institution name"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Field of Study / Major</label>
+
+                    <input type="text"
+                           name="major"
+                           placeholder="Enter field of study or major">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Graduation Year
+                        <span class="required">*</span>
+                    </label>
+
+                    <input type="number"
+                           name="graduationYear"
+                           placeholder="e.g. 2020"
+                           min="1950"
+                           max="2100"
+                           required>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Grade / GPA (if applicable)</label>
+
+                    <input type="text"
+                           name="gpa"
+                           placeholder="e.g. 3.75 or First Class">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Upload Certificate / Document
+                        (Optional)
+                    </label>
+
+                    <input type="file"
+                           name="certificate"
+                           accept=".pdf,.jpg,.jpeg,.png">
+
+                    <span class="hint">
+                        PDF, JPG or PNG (Max 5MB)
+                    </span>
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label>
+                        Additional Courses / Certifications (if any)
+                    </label>
+
+                    <textarea
+                        name="certifications"
+                        placeholder="List additional courses or certifications"></textarea>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- 4. WORK EXPERIENCE -->
+    <div class="section">
+
+        <div class="section-title purple">
+            💼 &nbsp;4. Work Experience
+        </div>
+
+        <div class="section-content">
+
+            <div class="grid-2">
+
+                <div class="field">
+
+                    <label>
+                        Current / Most Recent Job Title
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="input-icon">
+
+                        <span>♟</span>
+
+                        <input type="text"
+                               name="jobTitle"
+                               placeholder="Enter your job title"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Company / Organization Name
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="input-icon">
+
+                        <span>♜</span>
+
+                        <input type="text"
+                               name="company"
+                               placeholder="Enter company or organization name"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Employment Duration</label>
+
+                    <div style="display:flex; gap:10px;">
+
+                        <input type="month"
+                               name="employmentFrom">
+
+                        <input type="month"
+                               name="employmentTo">
+
+                    </div>
+
+                    <label class="option"
+                           style="margin-top:7px;">
+
+                        <input type="checkbox"
+                               name="currentJob">
+
+                        I currently work here
+
+                    </label>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Employment Type</label>
+
+                    <select name="employmentType">
+
+                        <option value="">
+                            -- Select type --
+                        </option>
+
+                        <option>Full-time</option>
+                        <option>Part-time</option>
+                        <option>Contract</option>
+                        <option>Temporary</option>
+                        <option>Internship</option>
+                        <option>Self-employed</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Key Responsibilities</label>
+
+                    <div class="editor">
+
+                        <div class="toolbar">
+
+                            <button type="button"
+                                    onclick="formatText('bold')">
+                                <b>B</b>
+                            </button>
+
+                            <button type="button"
+                                    onclick="formatText('italic')">
+                                <i>I</i>
+                            </button>
+
+                            <button type="button">
+                                ☰
+                            </button>
+
+                            <button type="button">
+                                ☷
+                            </button>
+
+                            <button type="button">
+                                ↔
+                            </button>
+
+                        </div>
+
+                        <textarea
+                            id="responsibilities"
+                            name="responsibilities"
+                            maxlength="1000"
+                            placeholder="Describe your key responsibilities..."></textarea>
+
+                        <div class="counter">
+                            <span id="count">0</span> / 1000 characters
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Industry</label>
+
+                    <select name="industry">
+
+                        <option value="">
+                            -- Select industry --
+                        </option>
+
+                        <option>Information Technology</option>
+                        <option>Finance</option>
+                        <option>Healthcare</option>
+                        <option>Education</option>
+                        <option>Construction</option>
+                        <option>Retail</option>
+                        <option>Manufacturing</option>
+                        <option>Government</option>
+                        <option>Hospitality</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ADDITIONAL INFORMATION -->
+    <div class="section">
+
+        <div class="section-title light-blue">
+            ⭐ &nbsp;Additional Information (Optional)
+        </div>
+
+        <div class="section-content">
+
+            <div class="grid">
+
+                <div class="field">
+
+                    <label>How did you hear about us?</label>
+
+                    <select name="source">
+
+                        <option value="">
+                            -- Select an option --
+                        </option>
+
+                        <option>Google Search</option>
+                        <option>Social Media</option>
+                        <option>Friend / Family</option>
+                        <option>Advertisement</option>
+                        <option>Website</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>LinkedIn Profile (if any)</label>
+
+                    <div class="input-icon">
+
+                        <span>in</span>
+
+                        <input type="url"
+                               name="linkedin"
+                               placeholder="https://linkedin.com/in/username">
+
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Personal Website (if any)</label>
+
+                    <div class="input-icon">
+
+                        <span>🌐</span>
+
+                        <input type="url"
+                               name="website"
+                               placeholder="https://yourwebsite.com">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="terms">
+
+                <label class="option">
+
+                    <input type="checkbox"
+                           id="terms"
+                           required>
+
+                    I agree to the
+                    <a href="#">Terms and Conditions</a>
+                    and
+                    <a href="#">Privacy Policy</a>.
+
+                </label>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+    <div class="buttons">
+
+        <button type="button"
+                class="btn btn-submit"
+                onclick="submitForm()">
+            📝 Submit Registration
+        </button>
+
+        <button type="reset"
+                class="btn btn-reset"
+                onclick="resetForm()">
+            ↻ Reset Form
+        </button>
+
+        <button type="button"
+                class="btn btn-save"
+                onclick="saveDraft()">
+            💾 Save as Draft
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /* Character counter */
+    const responsibilities =
+        document.getElementById("responsibilities");
+
+    const count =
+        document.getElementById("count");
+
+    responsibilities.addEventListener("input", function () {
+
+        count.textContent = this.value.length;
+
+    });
+
+
+    /* Submit */
+    function submitForm() {
+
+        const form =
+            document.querySelector("body");
+
+        const terms =
+            document.getElementById("terms");
+
+        if (!terms.checked) {
+
+            alert("Please agree to the Terms and Conditions and Privacy Policy.");
+
+            return;
+
+        }
+
+        alert("Registration submitted successfully!");
+
+    }
+
+
+    /* Reset */
+    function resetForm() {
+
+        setTimeout(function () {
+
+            count.textContent = "0";
+
+        }, 50);
+
+    }
+
+
+    /* Save Draft */
+    function saveDraft() {
+
+        const inputs =
+            document.querySelectorAll(
+                "input, select, textarea"
+            );
+
+        const draft = {};
+
+        inputs.forEach(function (input) {
+
+            if (input.type === "checkbox" ||
+                input.type === "radio") {
+
+                draft[input.name] =
+                    input.checked;
+
+            } else if (input.type !== "file") {
+
+                draft[input.name] =
+                    input.value;
+
+            }
+
+        });
+
+        localStorage.setItem(
+            "registrationDraft",
+            JSON.stringify(draft)
+        );
+
+        alert("Your registration has been saved as a draft.");
+
+    }
+
+
+    /* Load saved draft */
+    window.addEventListener("load", function () {
+
+        const saved =
+            localStorage.getItem("registrationDraft");
+
+        if (!saved) return;
+
+        const draft =
+            JSON.parse(saved);
+
+        Object.keys(draft).forEach(function (name) {
+
+            const elements =
+                document.querySelectorAll(
+                    `[name="${name}"]`
+                );
+
+            elements.forEach(function (element) {
+
+                if (element.type === "checkbox" ||
+                    element.type === "radio") {
+
+                    element.checked = draft[name];
+
+                } else {
+
+                    element.value = draft[name];
+
+                }
+
+            });
+
+        });
+
+        count.textContent =
+            responsibilities.value.length;
+
+    });
+
+</script>
+
+</body>
+</html>

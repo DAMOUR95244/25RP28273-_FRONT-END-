@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+</head>
+
+<body>
+
+<h1>📄 Registration Form</h1>
+<p>Please fill in all required information accurately</p>
+
+<p><strong>ⓘ Instructions</strong><br>
+Fields marked with * are required.</p>
+
+<form>
+
+    <h2>👤 1. Demographic Information</h2>
+
+    <label>Full Name *</label><br>
+    <input type="text" placeholder="Enter your full name" required><br><br>
+
+    <label>Date of Birth *</label><br>
+    <input type="date" required><br><br>
+
+    <label>Gender *</label><br>
+    <input type="radio" name="gender"> Male
+    <input type="radio" name="gender"> Female
+    <input type="radio" name="gender"> Non-binary
+    <input type="radio" name="gender"> Prefer not to say
+    <br><br>
+
+    <label>Email Address *</label><br>
+    <input type="email" placeholder="example@email.com" required><br><br>
+
+    <label>Phone Number *</label><br>
+    <input type="tel" placeholder="+250 788 123 456" required><br><br>
+
+    <label>Residential Address *</label><br>
+    <input type="text" placeholder="Enter your residential address" required><br><br>
+
+    <label>Nationality</label><br>
+    <select>
+        <option>-- Select nationality --</option>
+        <option>Rwandan</option>
+        <option>Ugandan</option>
+        <option>Kenyan</option>
+        <option>Tanzanian</option>
+        <option>Other</option>
+    </select><br><br>
+
+    <label>City</label><br>
+    <input type="text" placeholder="Enter your city"><br><br>
+
+    <label>Postal Code</label><br>
+    <input type="text" placeholder="Enter postal code"><br><br>
+
+    <label>Upload Passport Photo</label><br>
+    <input type="file" accept=".jpg,.jpeg,.png,.gif">
+    <p>JPG, PNG or GIF (Max 2MB)</p>
+
+    <label>Preferred Contact Method *</label><br>
+    <input type="checkbox"> Email
+    <input type="checkbox"> Phone
+    <input type="checkbox"> SMS
+    <input type="checkbox"> WhatsApp
+    <br><br>
+
+    <label>Preferred Language *</label><br>
+    <select required>
+        <option>-- Select language --</option>
+        <option>English</option>
+        <option>French</option>
+        <option>Kinyarwanda</option>
+        <option>Swahili</option>
+    </select>
+
+    <hr>
+
+    <h2>💚 2. Marital Status</h2>
+
+    <label>Current Marital Status *</label><br>
+    <input type="radio" name="marital"> Single
+    <input type="radio" name="marital"> Married
+    <input type="radio" name="marital"> Divorced
+    <input type="radio" name="marital"> Widowed
+    <input type="radio" name="marital"> Separated
+    <br><br>
+
+    <label>Date of Marriage / Separation (if applicable)</label><br>
+    <input type="date"><br><br>
+
+    <label>Spouse Full Name (if applicable)</label><br>
+    <input type="text" placeholder="Enter spouse full name"><br><br>
+
+    <label>Number of Dependents</label><br>
+    <select>
+        <option>-- Select number --</option>
+        <option>0</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4+</option>
+    </select>
+
+    <hr>
+
+    <h2>🎓 3. Educational Background</h2>
+
+    <label>Highest Level of Education Attained *</label><br>
+    <input type="radio" name="education"> High School Diploma / GED
+    <input type="radio" name="education"> Associate's Degree
+    <input type="radio" name="education"> Bachelor's Degree
+    <input type="radio" name="education"> Master's Degree
+    <input type="radio" name="education"> Doctorate (Ph.D., MD, etc.)
+    <br><br>
+
+    <label>Institution Name</label><br>
+    <input type="text" placeholder="Enter institution name"><br><br>
+
+    <label>Field of Study / Major *</label><br>
+    <input type="text" placeholder="Enter field of study or major" required><br><br>
+
+    <label>Graduation Year *</label><br>
+    <input type="number" placeholder="e.g. 2020" required><br><br>
+
+    <label>Grade / GPA (if applicable)</label><br>
+    <input type="text" placeholder="e.g. 3.75 or First Class"><br><br>
+
+    <label>Upload Certificate / Document (Optional)</label><br>
+    <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+    <p>PDF, JPG or PNG (Max 5MB)</p>
+
+    <label>Additional Courses / Certifications (if any)</label><br>
+    <textarea placeholder="List additional courses or certifications"></textarea>
+
+    <hr>
+
+    <h2>💼 4. Work Experience</h2>
+
+    <label>Current / Most Recent Job Title *</label><br>
+    <input type="text" placeholder="Enter your job title" required><br><br>
+
+    <label>Company / Organization Name *</label><br>
+    <input type="text" placeholder="Enter company or organization name" required><br><br>
+
+    <label>Employment Duration *</label><br>
+    <label>From</label>
+    <input type="month">
+    <label>To</label>
+    <input type="month">
+    <br><br>
+
+    <input type="checkbox">
+    I currently work here
+    <br><br>
+
+    <label>Key Responsibilities *</label><br>
+    <textarea maxlength="1000"
+              placeholder="Describe your key responsibilities."></textarea>
+    <p>0 / 1000 characters</p>
+
+    <label>Employment Type</label><br>
+    <select>
+        <option>-- Select type --</option>
+        <option>Full-time</option>
+        <option>Part-time</option>
+        <option>Contract</option>
+        <option>Internship</option>
+        <option>Self-employed</option>
+    </select><br><br>
+
+    <label>Industry</label><br>
+    <select>
+        <option>-- Select industry --</option>
+        <option>Technology</option>
+        <option>Education</option>
+        <option>Finance</option>
+        <option>Healthcare</option>
+        <option>Other</option>
+    </select>
+
+    <hr>
+
+    <h2>⭐ Additional Information (Optional)</h2>
+
+    <label>How did you hear about us?</label><br>
+    <select>
+        <option>-- Select an option --</option>
+        <option>Google</option>
+        <option>Social Media</option>
+        <option>Friend / Family</option>
+        <option>Advertisement</option>
+        <option>Other</option>
+    </select><br><br>
+
+    <label>LinkedIn Profile (if any)</label><br>
+    <input type="url" placeholder="https://linkedin.com/in/username"><br><br>
+
+    <label>Personal Website (if any)</label><br>
+    <input type="url" placeholder="https://yourwebsite.com"><br><br>
+
+    <input type="checkbox" required>
+    I agree to the Terms and Conditions and Privacy Policy.
+    <br><br>
+
+    <button type="submit">➤ Submit Registration</button>
+    <button type="reset">↻ Reset Form</button>
+    <button type="button">▣ Save as Draft</button>
+
+</form>
+
+</body>
+</html>
